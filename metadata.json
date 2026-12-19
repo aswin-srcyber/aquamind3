@@ -1,0 +1,6 @@
+{
+  "name": "AquaMind",
+  "description": "Smart rainwater storage optimization and decision support system with live rainfall forecasting, water balance simulation, 9-scenario matrix comparison, policy optimization, and downloadable VS Code project archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

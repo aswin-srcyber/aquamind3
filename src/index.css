@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-water-50: #f0f9ff;
+  --color-water-100: #e0f2fe;
+  --color-water-200: #bae6fd;
+  --color-water-500: #0ea5e9;
+  --color-water-600: #0284c7;
+  --color-water-700: #0369a1;
+  --color-water-900: #0c4a6e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes aqua-wave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes aqua-flow-down {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 24px;
+  }
+}
+
+.aqua-wave-track {
+  animation: aqua-wave 10s linear infinite;
+}
+
+.aqua-wave-track-slow {
+  animation: aqua-wave 15s linear infinite reverse;
+}
+
+.aqua-flow-stream {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0.95) 0px,
+    rgba(56, 189, 248, 0.95) 6px,
+    rgba(224, 242, 254, 0.75) 6px,
+    rgba(224, 242, 254, 0.75) 12px
+  );
+  background-size: 100% 24px;
+  animation: aqua-flow-down 0.65s linear infinite;
+}
+
+.aqua-overflow-stream {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(217, 119, 6, 0.95) 0px,
+    rgba(217, 119, 6, 0.95) 5px,
+    rgba(254, 243, 199, 0.8) 5px,
+    rgba(254, 243, 199, 0.8) 10px
+  );
+  background-size: 100% 24px;
+  animation: aqua-flow-down 0.55s linear infinite;
+}
+
+@keyframes aqua-page-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aqua-step-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aqua-page-enter {
+  animation: aqua-page-enter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aqua-step-enter {
+  animation: aqua-step-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aqua-wave-track,
+  .aqua-wave-track-slow,
+  .aqua-flow-stream,
+  .aqua-overflow-stream,
+  .aqua-page-enter,
+  .aqua-step-enter {
+    animation: none;
+  }
+}

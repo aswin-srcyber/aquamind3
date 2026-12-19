@@ -1,0 +1,15 @@
+name = "aquamind"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Sign-in storage. Wrangler auto-creates this KV namespace on first deploy.
+[[kv_namespaces]]
+binding = "AQUAMIND_KV"
+
+# Add the Gemini key as a secret: Worker > Settings > Variables and Secrets > GEMINI_API_KEY
